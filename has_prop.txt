@@ -1,0 +1,4 @@
+src/App.jsx
+src/Components/Devices/Devices.jsx
+src/context/DataContext.jsx
+src/context/ThemeContext.jsx

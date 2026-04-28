@@ -1,0 +1,111 @@
+{
+  "rules": {
+    "isAdmin": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'Super Admin' || root.child('users').child(auth.uid).child('role').val() === 'Admin')",
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Super Admin' || (auth.uid === $uid && ((!newData.child('role').exists() || newData.child('role').val() === data.child('role').val()) || (!data.exists() && newData.child('role').val() === 'User'))))",
+        "role": {
+          ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Super Admin' || (!data.exists() && auth.uid === $uid && newData.val() === 'User'))"
+        }
+      }
+    },
+    "devices": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "sensors": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "alerts": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "sensor_history": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "commands": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "incidents": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "activities": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'Super Admin'",
+      "$activityId": {
+        ".write": "auth != null && newData.child('actorUid').val() === auth.uid && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+      }
+    },
+    "settings": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "system_monitoring": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      "clients": {
+        "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+        }
+      }
+    },
+    "support_tickets": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin') || (query.orderByChild === 'requesterUid' && query.equalTo === auth.uid))",
+      ".indexOn": ["requesterUid"],
+      "$ticketId": {
+        ".read": "auth != null && (data.child('requesterUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+        ".write": "auth != null && ((!data.exists() && newData.child('requesterUid').val() === auth.uid) || root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+      }
+    },
+    "support_chat_messages": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin') || (query.orderByChild === 'senderUid' && query.equalTo === auth.uid) || (query.orderByChild === 'conversationOwnerUid' && query.equalTo === auth.uid))",
+      ".indexOn": ["senderUid", "conversationOwnerUid", "conversationOwnerEmail"],
+      "$messageId": {
+        ".read": "auth != null && (data.child('senderUid').val() === auth.uid || data.child('conversationOwnerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+        ".write": "auth != null && ((!data.exists() && newData.child('senderUid').val() === auth.uid && newData.child('conversationOwnerUid').val() === auth.uid) || root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+      }
+    },
+    "audit_logs": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'Super Admin'",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "maintenance_tasks": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "report_schedules": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    },
+    "otp_sessions": {
+      "$uid": {
+        ".read": false,
+        ".write": "auth != null && auth.uid === $uid",
+        "status":         { ".read": "auth != null && auth.uid === $uid" },
+        "verified":       { ".read": "auth != null && auth.uid === $uid" },
+        "expiresAt":      { ".read": "auth != null && auth.uid === $uid" },
+        "attempts":       { ".read": "auth != null && auth.uid === $uid" },
+        "createdAt":      { ".read": "auth != null && auth.uid === $uid" },
+        "purpose":        { ".read": "auth != null && auth.uid === $uid" },
+        "loginOtpEnabled":{ ".read": "auth != null && auth.uid === $uid" },
+        "uid":            { ".read": "auth != null && auth.uid === $uid" },
+        "email":          { ".read": "auth != null && auth.uid === $uid" },
+        "name":           { ".read": "auth != null && auth.uid === $uid" },
+        "updatedAt":      { ".read": "auth != null && auth.uid === $uid" },
+        "codeHash":       { ".read": false }
+      }
+    },
+    "admin_invites": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'Admin' || root.child('users').child(auth.uid).child('role').val() === 'Super Admin')"
+    }
+  }
+}

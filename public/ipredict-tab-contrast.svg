@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="IPredict">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)" />
+  <path d="M23 18H31V46H23V18ZM34 18H43C49.0751 18 54 22.9249 54 29C54 35.0751 49.0751 40 43 40H38V46H34V18ZM38 22V36H43C46.3137 36 49 33.3137 49 30C49 26.6863 46.3137 24 43 24H38Z" fill="#FFFFFF" />
+</svg>

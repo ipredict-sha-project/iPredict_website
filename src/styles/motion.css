@@ -1,0 +1,55 @@
+@keyframes appFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes appScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.motion-fade-up {
+  animation: appFadeInUp 260ms ease-out both;
+}
+
+.motion-scale-in {
+  animation: appScaleIn 220ms ease-out both;
+}
+
+.motion-stagger-item {
+  animation: appFadeInUp 260ms ease-out both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.motion-toast-enter {
+  animation: appFadeInUp 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-fade-up,
+  .motion-scale-in,
+  .motion-stagger-item,
+  .motion-toast-enter {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
